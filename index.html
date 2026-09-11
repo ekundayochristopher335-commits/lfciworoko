@@ -4,23 +4,104 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="/favicon.jfif" />
-    <!-- Document title -->
-    <title>Living Faith Church</title>
-    <meta name="description" content="Living Faith Church - Connecting Community Through Faith">
-    <meta name="author" content="Living Faith Church" />
 
-    <!-- Open Graph and Twitter meta tags -->
+    <title>Living Faith Church Iworoko — Winners Chapel | Ado Ekiti, Nigeria</title>
+    <meta
+      name="description"
+      content="Living Faith Church (Winners Chapel) Iworoko is a family of faith on the Ado–Iworoko–Ifaki road, Ado Ekiti. Join us on Sundays at 7:30 AM & 9:30 AM for Spirit-filled worship, the Word of faith, and prayer."
+    />
+    <meta name="theme-color" content="#071a2f" />
+    <meta name="author" content="Living Faith Church Iworoko" />
+
+    <!-- Open Graph / Twitter -->
     <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@LivingFaith" />
-    <meta property="og:title" content="Living Faith Church">
-  <meta name="twitter:title" content="Living Faith Church">
-  <meta property="og:description" content="Living Faith Church - Connecting Community Through Faith">
-  <meta name="twitter:description" content="Living Faith Church - Connecting Community Through Faith">
-</head>
+    <meta property="og:site_name" content="Living Faith Church Iworoko" />
+    <meta property="og:title" content="Living Faith Church Iworoko — Winners Chapel" />
+    <meta
+      property="og:description"
+      content="A family of faith in Ado Ekiti, Nigeria. Sundays 7:30 AM & 9:30 AM — come and experience God like never before."
+    />
+    <meta property="og:image" content="/logo.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Living Faith Church Iworoko — Winners Chapel" />
+    <meta
+      name="twitter:description"
+      content="A family of faith in Ado Ekiti, Nigeria. Sundays 7:30 AM & 9:30 AM — come and experience God like never before."
+    />
 
+    <!-- Apply saved theme before first paint (prevents flash) -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("lfc-theme");
+          var preferred =
+            stored || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+          document.documentElement.setAttribute("data-theme", preferred);
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      })();
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured data for local SEO -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Church",
+        "name": "Living Faith Church (Winners Chapel) Iworoko",
+        "alternateName": "Winners Chapel Iworoko",
+        "slogan": "Come and experience God like never before",
+        "description": "A faith-based, word-driven commission dedicated to the liberation of mankind through the preaching of the word of faith.",
+        "telephone": "+2348129374001",
+        "email": "info@winnersiworoko.org",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "M67Q+R33, Ado - Iworoko - Ifaki Rd",
+          "addressLocality": "Ado Ekiti",
+          "addressRegion": "Ekiti State",
+          "postalCode": "360102",
+          "addressCountry": "NG"
+        },
+        "sameAs": [
+          "https://wa.me/2348129374001",
+          "https://instagram.com/livingfaithchurch",
+          "https://tiktok.com/@livingfaithchurch",
+          "https://youtube.com/@livingfaithchurch",
+          "https://whatsapp.com/channel/0029Vb8EeZdAu3aTqHxMdA1L"
+        ],
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Sunday"],
+            "opens": "07:30",
+            "closes": "12:30"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            "opens": "05:30",
+            "closes": "06:30"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Wednesday"],
+            "opens": "17:30",
+            "closes": "19:00"
+          }
+        ]
+      }
+    </script>
+  </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
