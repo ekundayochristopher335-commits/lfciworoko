@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { ArrowRight, Copy, Check, Gem, Sprout, Flame, Heart, ShieldCheck } from "lucide-react";
-import PageHero from "../components/PageHero";
-import Reveal from "../components/Reveal";
-import { giving, church, whatsappLink } from "../data";
+import PageHero from "../components/layout/PageHero";
+import Reveal from "../components/ui/Reveal";
+import { giving, church, whatsappLink } from "../data/church";
 import usePageTitle from "../hooks/usePageTitle";
 
 const optionIcon = { gem: Gem, sprout: Sprout, flame: Flame };

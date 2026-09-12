@@ -1,8 +1,7 @@
 import { Link } from "react-router-dom";
 import { Instagram, Youtube, MapPin, Phone, Mail, Music2 } from "lucide-react";
-import { church, socials, whatsappChannel, serviceTimes } from "../data";
+import { church, socials, whatsappChannel, serviceTimes } from "../../data/church";
 import WhatsAppIcon from "./WhatsAppIcon";
-import logo from "../assets/logo.png";
 
 const socialIcon = {
   whatsapp: () => <WhatsAppIcon size={15} />,
@@ -17,7 +16,7 @@ export default function Footer() {
       <div className="container footer-grid">
         <div className="footer-intro">
           <Link className="brand footer-brand" to="/">
-            <img className="brand-logo" src={logo} alt="Living Faith Church logo" width="43" height="43" />
+            <img className="brand-logo" src="/images/logo.png" alt="Living Faith Church logo" width="43" height="43" />
             <span>
               <strong>LIVING FAITH CHURCH</strong>
               <small>WINNERS CHAPEL · IWOROKO</small>

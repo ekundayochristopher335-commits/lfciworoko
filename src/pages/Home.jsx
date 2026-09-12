@@ -13,11 +13,11 @@ import {
   Sparkles,
   Sprout,
 } from "lucide-react";
-import Reveal from "../components/Reveal";
-import SectionIntro from "../components/SectionIntro";
-import Countdown from "../components/Countdown";
-import DepartmentJoinForm from "../components/DepartmentJoinForm";
-import ImNewForm from "../components/ImNewForm";
+import Reveal from "../components/ui/Reveal";
+import SectionIntro from "../components/ui/SectionIntro";
+import Countdown from "../components/ui/Countdown";
+import DepartmentJoinForm from "../components/ui/DepartmentJoinForm";
+import ImNewForm from "../components/ui/ImNewForm";
 import {
   church,
   serviceTimes,
@@ -31,7 +31,8 @@ import {
   imNewSteps,
   liveStream,
   stats,
-} from "../data";
+} from "../data/church";
+import churchAboutImage from "../assets/images/church/church-image.png";
 
 const heroImage =
   "https://images.unsplash.com/photo-1438032005730-c779502df39b?auto=format&fit=crop&w=2200&q=90";
@@ -128,7 +129,7 @@ export default function Home() {
       <section className="about-band">
         <div className="container about-band-grid">
           <div className="about-image-wrap">
-            <img src={churchImage} alt="Church community" loading="lazy" />
+            <img src={churchAboutImage} alt="Church community" loading="lazy" />
           </div>
           <Reveal className="about-band-copy">
             <span className="eyebrow light">About Us</span>

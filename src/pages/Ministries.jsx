@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
-import PageHero from "../components/PageHero";
-import Reveal from "../components/Reveal";
-import DepartmentJoinForm from "../components/DepartmentJoinForm";
-import { departments } from "../data";
+import PageHero from "../components/layout/PageHero";
+import Reveal from "../components/ui/Reveal";
+import DepartmentJoinForm from "../components/ui/DepartmentJoinForm";
+import { departments } from "../data/church";
 import usePageTitle from "../hooks/usePageTitle";
 
 export default function Ministries() {

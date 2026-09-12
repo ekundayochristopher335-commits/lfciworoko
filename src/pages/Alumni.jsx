@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
-import PageHero from "../components/PageHero";
-import Reveal from "../components/Reveal";
-import { alumni, whatsappLink } from "../data";
+import PageHero from "../components/layout/PageHero";
+import Reveal from "../components/ui/Reveal";
+import { alumni, whatsappLink } from "../data/church";
 import usePageTitle from "../hooks/usePageTitle";
 
 export default function Alumni() {

@@ -1,7 +1,7 @@
 import { useParams, Link } from "react-router-dom";
 import { ArrowLeft, Clock, MapPin, CalendarDays } from "lucide-react";
-import PageHero from "../components/PageHero";
-import { events, whatsappLink } from "../data";
+import PageHero from "../components/layout/PageHero";
+import { events, whatsappLink } from "../data/church";
 import usePageTitle from "../hooks/usePageTitle";
 
 export default function EventDetails() {

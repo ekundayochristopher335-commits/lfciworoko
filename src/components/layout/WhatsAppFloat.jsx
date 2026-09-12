@@ -1,4 +1,4 @@
-import { whatsappLink } from "../data";
+import { whatsappLink } from "../../data/church";
 import WhatsAppIcon from "./WhatsAppIcon";
 
 export default function WhatsAppFloat() {

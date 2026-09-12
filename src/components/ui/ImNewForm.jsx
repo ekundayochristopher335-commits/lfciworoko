@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Send } from "lucide-react";
 import Modal from "./Modal";
-import { whatsappLink } from "../data";
+import { whatsappLink } from "../../data/church";
 
 const FIELDS = [
   { key: "name", label: "Name", type: "text" },

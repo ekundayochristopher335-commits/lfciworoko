@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Mail, MapPin, Phone, Send, Clock } from "lucide-react";
-import PageHero from "../components/PageHero";
-import { church, whatsappLink, serviceTimes } from "../data";
+import PageHero from "../components/layout/PageHero";
+import { church, whatsappLink, serviceTimes } from "../data/church";
 import usePageTitle from "../hooks/usePageTitle";
 
 export default function Contact() {

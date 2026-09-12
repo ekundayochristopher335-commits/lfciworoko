@@ -1,7 +1,7 @@
 import { useParams, Link } from "react-router-dom";
 import { ArrowLeft, ExternalLink } from "lucide-react";
-import PageHero from "../components/PageHero";
-import { sermons } from "../data";
+import PageHero from "../components/layout/PageHero";
+import { sermons } from "../data/church";
 import usePageTitle from "../hooks/usePageTitle";
 
 export default function SermonDetails() {

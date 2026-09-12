@@ -1,8 +1,8 @@
-import bishopImage from "./assets/pastors/bishop-oyedepo.jpg";
-import pastorMichealImage from "./assets/pastors/pastor-micheal.jpg";
-import eventYouthAlive from "./assets/pastors/youthalive.jpg";
-import eventExemption from "./assets/pastors/exemption.jpg";
-import eventEncounter from "./assets/pastors/encounter.jpg";
+import bishopImage from "../assets/images/leadership/bishop-david-oyedepo.jpg";
+import pastorMichealImage from "../assets/images/leadership/pastor-micheal.jpg";
+import eventYouthAlive from "../assets/images/events/youth-alive-congress.jpg";
+import eventExemption from "../assets/images/events/covenant-day-of-exemption.jpg";
+import eventEncounter from "../assets/images/events/night-of-encounter.jpg";
 
 /* ------------------------------------------------------------------
    Living Faith Church Iworoko — Central content layer
@@ -266,7 +266,7 @@ export const alumni = {
 };
 
 export const galleryImages = Array.from({ length: 20 }, (_, i) => ({
-  src: `/gallery/gallery-${i + 1}.png`,
+  src: `/images/gallery/gallery-${i + 1}.png`,
   alt: `Church moment ${i + 1} — Living Faith Church Iworoko`,
 }));
 

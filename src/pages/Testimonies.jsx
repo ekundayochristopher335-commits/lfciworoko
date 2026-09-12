@@ -1,8 +1,8 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Quote } from "lucide-react";
-import PageHero from "../components/PageHero";
-import Reveal from "../components/Reveal";
-import { testimonies, whatsappLink } from "../data";
+import PageHero from "../components/layout/PageHero";
+import Reveal from "../components/ui/Reveal";
+import { testimonies, whatsappLink } from "../data/church";
 import usePageTitle from "../hooks/usePageTitle";
 
 export default function Testimonies() {

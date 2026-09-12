@@ -1,10 +1,10 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import PageHero from "../components/PageHero";
-import Reveal from "../components/Reveal";
-import { church, leadership, stats } from "../data";
+import PageHero from "../components/layout/PageHero";
+import Reveal from "../components/ui/Reveal";
+import { church, leadership, stats } from "../data/church";
 import usePageTitle from "../hooks/usePageTitle";
-import bishopImage from "../assets/pastors/bishop-oyedepo.jpg";
+import bishopImage from "../assets/images/leadership/bishop-david-oyedepo.jpg";
 
 const storyImage = "https://images.unsplash.com/photo-1510590337019-5ef8d3d32116?auto=format&fit=crop&w=1600&q=90";
 

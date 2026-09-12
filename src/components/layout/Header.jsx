@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { Menu, Moon, Sun, X } from "lucide-react";
-import logo from "../assets/logo.png";
 
 const links = [
   ["/", "Home"],
@@ -44,7 +43,7 @@ export default function Header() {
     <header className="site-header">
       <div className="nav-shell container">
         <Link className="brand" to="/" onClick={() => setOpen(false)}>
-          <img className="brand-logo" src={logo} alt="Living Faith Church logo" width="43" height="43" />
+          <img className="brand-logo" src="/images/logo.png" alt="Living Faith Church logo" width="43" height="43" />
           <span>
             <strong>LIVING FAITH CHURCH</strong>
             <small>WINNERS CHAPEL · IWOROKO</small>

@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
-import PageHero from "../components/PageHero";
-import Reveal from "../components/Reveal";
-import Lightbox from "../components/Lightbox";
-import { galleryImages, whatsappChannel } from "../data";
+import PageHero from "../components/layout/PageHero";
+import Reveal from "../components/ui/Reveal";
+import Lightbox from "../components/ui/Lightbox";
+import { galleryImages, whatsappChannel } from "../data/church";
 import usePageTitle from "../hooks/usePageTitle";
 
 export default function Gallery() {
