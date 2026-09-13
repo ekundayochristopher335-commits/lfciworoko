@@ -95,7 +95,7 @@ declare
   sid    text;
   stitle text;
 begin
-  select coalesce(full_name, 'System') into uname from public.profiles where id = uid;
+  select coalesce((select full_name from public.profiles where id = uid), 'System') into uname;
   if tg_op = 'DELETE' then
     sid := coalesce(to_jsonb(old)->>'id', '');
     stitle := coalesce(to_jsonb(old)->>'title', to_jsonb(old)->>'name', to_jsonb(old)->>'slug', '');
