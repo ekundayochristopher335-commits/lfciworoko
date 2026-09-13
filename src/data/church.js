@@ -1,13 +1,9 @@
-import bishopImage from "../assets/images/leadership/bishop-david-oyedepo.jpg";
-import pastorMichealImage from "../assets/images/leadership/pastor-micheal.jpg";
-import eventYouthAlive from "../assets/images/events/youth-alive-congress.jpg";
-import eventExemption from "../assets/images/events/covenant-day-of-exemption.jpg";
-import eventEncounter from "../assets/images/events/night-of-encounter.jpg";
-
-/* ------------------------------------------------------------------
-   Living Faith Church Iworoko — Central content layer
-   Real church details: update here only.
-------------------------------------------------------------------- */
+/* ==================================================================
+   Living Faith Church Iworoko — Default content (seed / fallback)
+   This file is the source of truth ONLY when the CMS database is not
+   configured. Once the Supabase CMS (see supabase/) is connected and
+   seeded, the public site is powered by the database instead.
+=================================================================== */
 
 export const church = {
   name: "Living Faith Church",
@@ -74,13 +70,13 @@ export const leadership = [
     name: "Bishop David O. Oyedepo",
     role: "General Overseer — Living Faith Church Worldwide",
     text: "A man of uncommon faith, Bishop Oyedepo is the visionary behind Winners Chapel, a global ministry impacting millions across nations. His prophetic mandate has birthed a movement of prosperity, healing, and kingdom advancement.",
-    image: bishopImage,
+    image: "/images/leadership/bishop-david-oyedepo.jpg",
   },
   {
     name: "Pastor Micheal",
     role: "Resident Pastor",
     text: "Shepherding the flock at Winners Chapel Iworoko with passion and dedication to the mandate of liberation.",
-    image: pastorMichealImage,
+    image: "/images/leadership/pastor-micheal.jpg",
   },
 ];
 
@@ -198,7 +194,7 @@ export const events = [
     date: fmtDate(nextNightOfEncounter),
     time: "10:00 PM",
     location: "Iworoko",
-    image: eventEncounter,
+    image: "/images/events/night-of-encounter.jpg",
     text: "A night of deep worship, intense prayer, and prophetic ministration for breakthrough. Holds every last Friday of the month.",
   },
   {
@@ -208,7 +204,7 @@ export const events = [
     date: fmtDate(nextCovenantDay),
     time: "7:30 AM & 9:30 AM",
     location: "Iworoko",
-    image: eventExemption,
+    image: "/images/events/covenant-day-of-exemption.jpg",
     text: "A day of divine exemption from every evil agenda. Come expecting your miracle!",
   },
   {
@@ -218,7 +214,7 @@ export const events = [
     date: `January ${nextYouthCongress}`,
     time: "As announced",
     location: "Iworoko",
-    image: eventYouthAlive,
+    image: "/images/events/youth-alive-congress.jpg",
     text: "Empowering young people to take charge and dominate in every sphere of life. The annual congress gathers the youth of Winners Chapel together in a fresh wave of kingdom impact.",
   },
 ];

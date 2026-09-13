@@ -1,10 +1,11 @@
 import { ArrowRight } from "lucide-react";
 import PageHero from "../components/layout/PageHero";
 import Reveal from "../components/ui/Reveal";
-import { alumni, whatsappLink } from "../data/church";
+import { useChurch } from "../lib/useChurch";
 import usePageTitle from "../hooks/usePageTitle";
 
 export default function Alumni() {
+  const { alumni, whatsappLink } = useChurch();
   usePageTitle("Alumni & Graduates");
   return (
     <>

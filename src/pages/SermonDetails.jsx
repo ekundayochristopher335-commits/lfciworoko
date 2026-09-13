@@ -1,10 +1,11 @@
 import { useParams, Link } from "react-router-dom";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 import PageHero from "../components/layout/PageHero";
-import { sermons } from "../data/church";
+import { useChurch } from "../lib/useChurch";
 import usePageTitle from "../hooks/usePageTitle";
 
 export default function SermonDetails() {
+  const { sermons } = useChurch();
   const { slug } = useParams();
   const sermon = sermons.find((s) => s.slug === slug) || sermons[0];
   usePageTitle(sermon.title);

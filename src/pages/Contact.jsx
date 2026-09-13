@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { Mail, MapPin, Phone, Send, Clock } from "lucide-react";
 import PageHero from "../components/layout/PageHero";
-import { church, whatsappLink, serviceTimes } from "../data/church";
+import { useChurch } from "../lib/useChurch";
+import { submitContactMessage } from "../lib/admin";
 import usePageTitle from "../hooks/usePageTitle";
 
 export default function Contact() {
+  const { church, whatsappLink, serviceTimes } = useChurch();
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
   const [sent, setSent] = useState(false);
 
@@ -19,6 +21,7 @@ export default function Contact() {
       `*Subject:* ${form.subject}`,
       `*Message:* ${form.message}`,
     ].join("\n");
+    submitContactMessage({ name: form.name, email: form.email, phone: "", subject: form.subject, message: form.message }).catch(() => {});
     window.open(whatsappLink(message), "_blank", "noopener,noreferrer");
     setSent(true);
     setForm({ name: "", email: "", subject: "", message: "" });

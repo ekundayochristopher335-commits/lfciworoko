@@ -3,10 +3,11 @@ import { ArrowRight } from "lucide-react";
 import PageHero from "../components/layout/PageHero";
 import Reveal from "../components/ui/Reveal";
 import Lightbox from "../components/ui/Lightbox";
-import { galleryImages, whatsappChannel } from "../data/church";
+import { useChurch } from "../lib/useChurch";
 import usePageTitle from "../hooks/usePageTitle";
 
 export default function Gallery() {
+  const { galleryImages, whatsappChannel } = useChurch();
   usePageTitle("Gallery");
   const [lightboxIndex, setLightboxIndex] = useState(null);
 

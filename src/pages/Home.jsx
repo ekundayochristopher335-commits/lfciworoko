@@ -18,21 +18,7 @@ import SectionIntro from "../components/ui/SectionIntro";
 import Countdown from "../components/ui/Countdown";
 import DepartmentJoinForm from "../components/ui/DepartmentJoinForm";
 import ImNewForm from "../components/ui/ImNewForm";
-import {
-  church,
-  serviceTimes,
-  departments,
-  leadership,
-  sermons,
-  events,
-  testimonies,
-  galleryImages,
-  giving,
-  imNewSteps,
-  liveStream,
-  stats,
-} from "../data/church";
-import churchAboutImage from "../assets/images/church/church-image.png";
+import { useChurch } from "../lib/useChurch";
 
 const heroImage =
   "https://images.unsplash.com/photo-1438032005730-c779502df39b?auto=format&fit=crop&w=2200&q=90";
@@ -43,6 +29,7 @@ const serviceIcon = { sun: Sun, handPrayer: HandHeart, book: BookOpen };
 const stepIcon = { home: HomeIcon, sparkles: Sparkles, clock: Clock, users: Users, sprout: Sprout };
 
 export default function Home() {
+  const { church, serviceTimes, departments, leadership, sermons, events, testimonies, galleryImages, giving, imNewSteps, liveStream, stats } = useChurch();
   const [joinDept, setJoinDept] = useState(null);
   const [imNewOpen, setImNewOpen] = useState(false);
 
@@ -129,7 +116,7 @@ export default function Home() {
       <section className="about-band">
         <div className="container about-band-grid">
           <div className="about-image-wrap">
-            <img src={churchAboutImage} alt="Church community" loading="lazy" />
+            <img src="/images/church/church-image.png" alt="Church community" loading="lazy" />
           </div>
           <Reveal className="about-band-copy">
             <span className="eyebrow light">About Us</span>

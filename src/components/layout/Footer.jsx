@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Instagram, Youtube, MapPin, Phone, Mail, Music2 } from "lucide-react";
-import { church, socials, whatsappChannel, serviceTimes } from "../../data/church";
+import { useChurch } from "../../lib/useChurch";
 import WhatsAppIcon from "./WhatsAppIcon";
 
 const socialIcon = {
@@ -11,6 +11,7 @@ const socialIcon = {
 };
 
 export default function Footer() {
+  const { church, socials, whatsappChannel, serviceTimes } = useChurch();
   return (
     <footer className="footer">
       <div className="container footer-grid">

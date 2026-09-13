@@ -1,10 +1,11 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Clock, MapPin } from "lucide-react";
 import PageHero from "../components/layout/PageHero";
-import { events } from "../data/church";
+import { useChurch } from "../lib/useChurch";
 import usePageTitle from "../hooks/usePageTitle";
 
 export default function Events() {
+  const { events } = useChurch();
   usePageTitle("Events & Programs");
   return (
     <>

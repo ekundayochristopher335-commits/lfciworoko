@@ -1,13 +1,14 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import { BrowserRouter } from "react-router-dom";
 import App from "./App";
+import { CmsProvider } from "./lib/CmsContext";
 import "./styles/main.css";
+import "./styles/admin.css";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
-    <BrowserRouter>
+    <CmsProvider>
       <App />
-    </BrowserRouter>
+    </CmsProvider>
   </React.StrictMode>
 );

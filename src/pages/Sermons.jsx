@@ -1,10 +1,11 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Play } from "lucide-react";
 import PageHero from "../components/layout/PageHero";
-import { sermons } from "../data/church";
+import { useChurch } from "../lib/useChurch";
 import usePageTitle from "../hooks/usePageTitle";
 
 export default function Sermons() {
+  const { sermons } = useChurch();
   usePageTitle("Sermons");
   return (
     <>

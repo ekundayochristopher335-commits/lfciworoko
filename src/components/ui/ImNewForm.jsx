@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Send } from "lucide-react";
 import Modal from "./Modal";
-import { whatsappLink } from "../../data/church";
+import { useChurch } from "../../lib/useChurch";
+import { submitPrayerRequest } from "../../lib/admin";
 
 const FIELDS = [
   { key: "name", label: "Name", type: "text" },
@@ -11,6 +12,7 @@ const FIELDS = [
 ];
 
 export default function ImNewForm({ open, onClose }) {
+  const { whatsappLink } = useChurch();
   const [form, setForm] = useState({ name: "", age: "", phone: "", address: "", prayer: "" });
 
   const update = (key) => (e) => setForm((prev) => ({ ...prev, [key]: e.target.value }));
@@ -25,6 +27,7 @@ export default function ImNewForm({ open, onClose }) {
       `*Address:* ${form.address}`,
       `*Prayer Request:* ${form.prayer}`,
     ].join("\n");
+    submitPrayerRequest({ name: form.name, contact: form.phone, request: `Age ${form.age} · ${form.address} — ${form.prayer}` }).catch(() => {});
     window.open(whatsappLink(message), "_blank", "noopener,noreferrer");
     setForm({ name: "", age: "", phone: "", address: "", prayer: "" });
     onClose();

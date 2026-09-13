@@ -1,7 +1,8 @@
-import { whatsappLink } from "../../data/church";
+import { useChurch } from "../../lib/useChurch";
 import WhatsAppIcon from "./WhatsAppIcon";
 
 export default function WhatsAppFloat() {
+  const { whatsappLink } = useChurch();
   return (
     <a
       className="wa-float"

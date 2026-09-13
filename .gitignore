@@ -6,3 +6,4 @@ build-output.txt
 ScreenRec*
 WhatsApp Image*
 $log
+.env

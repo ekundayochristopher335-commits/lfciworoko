@@ -2,12 +2,13 @@ import { useState } from "react";
 import { ArrowRight, Copy, Check, Gem, Sprout, Flame, Heart, ShieldCheck } from "lucide-react";
 import PageHero from "../components/layout/PageHero";
 import Reveal from "../components/ui/Reveal";
-import { giving, church, whatsappLink } from "../data/church";
+import { useChurch } from "../lib/useChurch";
 import usePageTitle from "../hooks/usePageTitle";
 
 const optionIcon = { gem: Gem, sprout: Sprout, flame: Flame };
 
 export default function Give() {
+  const { giving, church, whatsappLink } = useChurch();
   usePageTitle("Give");
   const [copied, setCopied] = useState(null);
 

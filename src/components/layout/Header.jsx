@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { Menu, Moon, Sun, X } from "lucide-react";
+import { useChurch } from "../../lib/useChurch";
 
-const links = [
+const FALLBACK_LINKS = [
   ["/", "Home"],
   ["/about", "About"],
   ["/ministries", "Ministries"],
@@ -14,6 +15,8 @@ const links = [
 ];
 
 export default function Header() {
+  const { navItems } = useChurch();
+  const links = navItems && navItems.length ? navItems.map((i) => [i.path, i.label]) : FALLBACK_LINKS;
   const [open, setOpen] = useState(false);
   const [theme, setTheme] = useState(() => document.documentElement.getAttribute("data-theme") || "light");
 

@@ -1,10 +1,11 @@
 import { useParams, Link } from "react-router-dom";
 import { ArrowLeft, Clock, MapPin, CalendarDays } from "lucide-react";
 import PageHero from "../components/layout/PageHero";
-import { events, whatsappLink } from "../data/church";
+import { useChurch } from "../lib/useChurch";
 import usePageTitle from "../hooks/usePageTitle";
 
 export default function EventDetails() {
+  const { events, whatsappLink } = useChurch();
   const { slug } = useParams();
   const event = events.find((e) => e.slug === slug) || events[0];
   usePageTitle(event.title);

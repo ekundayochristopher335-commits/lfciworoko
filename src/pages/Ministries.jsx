@@ -3,10 +3,11 @@ import { ArrowRight } from "lucide-react";
 import PageHero from "../components/layout/PageHero";
 import Reveal from "../components/ui/Reveal";
 import DepartmentJoinForm from "../components/ui/DepartmentJoinForm";
-import { departments } from "../data/church";
+import { useChurch } from "../lib/useChurch";
 import usePageTitle from "../hooks/usePageTitle";
 
 export default function Ministries() {
+  const { departments } = useChurch();
   usePageTitle("Departments & Ministries");
   const [joinDept, setJoinDept] = useState(null);
 

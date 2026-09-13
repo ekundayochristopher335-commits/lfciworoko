@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { Send } from "lucide-react";
 import Modal from "./Modal";
-import { whatsappLink } from "../../data/church";
+import { useChurch } from "../../lib/useChurch";
 
 export default function DepartmentJoinForm({ open, department, onOpenChange }) {
+  const { whatsappLink } = useChurch();
   const [form, setForm] = useState({ name: "", email: "", phone: "", message: "" });
 
   const update = (field) => (e) => setForm((prev) => ({ ...prev, [field]: e.target.value }));

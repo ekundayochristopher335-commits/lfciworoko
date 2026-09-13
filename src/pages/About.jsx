@@ -2,13 +2,13 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import PageHero from "../components/layout/PageHero";
 import Reveal from "../components/ui/Reveal";
-import { church, leadership, stats } from "../data/church";
+import { useChurch } from "../lib/useChurch";
 import usePageTitle from "../hooks/usePageTitle";
-import bishopImage from "../assets/images/leadership/bishop-david-oyedepo.jpg";
 
 const storyImage = "https://images.unsplash.com/photo-1510590337019-5ef8d3d32116?auto=format&fit=crop&w=1600&q=90";
 
 export default function About() {
+  const { church, leadership, stats } = useChurch();
   usePageTitle("About Us");
   return (
     <>
@@ -76,7 +76,7 @@ export default function About() {
               Connect With Us <ArrowRight size={16} />
             </Link>
           </Reveal>
-          <img src={bishopImage} alt="Bishop David O. Oyedepo" loading="lazy" />
+          <img src="/images/leadership/bishop-david-oyedepo.jpg" alt="Bishop David O. Oyedepo" loading="lazy" />
         </div>
       </section>
 
