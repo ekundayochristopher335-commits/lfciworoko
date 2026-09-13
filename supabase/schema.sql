@@ -6,6 +6,18 @@
 
 create extension if not exists pgcrypto;
 
+/* ===================== PROFILES ===================== */
+
+create table if not exists public.profiles (
+  id         uuid primary key references auth.users (id) on delete cascade,
+  full_name  text not null default '',
+  role       text not null default 'viewer'
+             check (role in ('super_admin','content_admin','communication_admin','viewer')),
+  is_active  boolean not null default true,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
 /* ============ SECURITY HELPERS (used by RLS) ============ */
 
 create or replace function public.current_role() returns text
@@ -27,18 +39,6 @@ create or replace function public.can_manage_inbox() returns boolean
 language sql stable security definer as $$
   select public.current_role() in ('super_admin','communication_admin')
 $$;
-
-/* ===================== PROFILES ===================== */
-
-create table if not exists public.profiles (
-  id         uuid primary key references auth.users (id) on delete cascade,
-  full_name  text not null default '',
-  role       text not null default 'viewer'
-             check (role in ('super_admin','content_admin','communication_admin','viewer')),
-  is_active  boolean not null default true,
-  created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now()
-);
 
 alter table public.profiles enable row level security;
 
