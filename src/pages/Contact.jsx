@@ -70,7 +70,7 @@ export default function Contact() {
                 <Clock />
                 <span>
                   <b>Service Times</b>
-                  {serviceTimes[0].times.join(" · ")} · Covenant Hour of Prayer Mon–Fri 5:30 AM · Midweek Wed 5:30 PM – 7:00 PM
+                  {serviceTimes[0]?.times?.join(" · ") || "Sunday service times to be announced"} · Covenant Hour of Prayer Mon–Fri 5:30 AM · Midweek Wed 5:30 PM – 7:00 PM
                 </span>
               </div>
             </div>

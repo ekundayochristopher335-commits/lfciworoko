@@ -179,6 +179,7 @@ export default function Home() {
       </section>
 
       {/* Leadership — editorial redesign */}
+      {leadership.length > 0 ? (
       <section className="leadership-section">
         <div className="container">
           <Reveal className="leadership-header">
@@ -190,31 +191,21 @@ export default function Home() {
             </p>
           </Reveal>
 
-          {/* Bishop Oyedepo — featured profile */}
-          <Reveal className="leader-profile leader-bishop">
-            <div className="leader-portrait">
-              <img src={leadership[0].image} alt="Bishop David O. Oyedepo — General Overseer, Living Faith Church Worldwide" loading="lazy" />
-            </div>
-            <div className="leader-info">
-              <span className="leader-role">General Overseer — Living Faith Church Worldwide</span>
-              <h3 className="leader-name">Bishop David O. Oyedepo</h3>
-              <p className="leader-desc">{leadership[0].text}</p>
-            </div>
-          </Reveal>
-
-          {/* Resident Pastor */}
-          <Reveal className="leader-profile leader-pastor">
-            <div className="leader-portrait">
-              <img src={leadership[1].image} alt="Pastor Micheal — Resident Pastor, Winners Chapel Iworoko" loading="lazy" />
-            </div>
-            <div className="leader-info">
-              <span className="leader-role">Resident Pastor</span>
-              <h3 className="leader-name">Pastor Micheal</h3>
-              <p className="leader-desc">{leadership[1].text}</p>
-            </div>
-          </Reveal>
+          {leadership.slice(0, 2).map((leader, index) => (
+            <Reveal key={leader.name} className={`leader-profile ${index === 0 ? "leader-bishop" : "leader-pastor"}`}>
+              <div className="leader-portrait">
+                <img src={leader.image} alt={leader.name} loading="lazy" />
+              </div>
+              <div className="leader-info">
+                <span className="leader-role">{leader.role}</span>
+                <h3 className="leader-name">{leader.name}</h3>
+                <p className="leader-desc">{leader.text}</p>
+              </div>
+            </Reveal>
+          ))}
         </div>
       </section>
+      ) : null}
 
       {/* Departments */}
       <section className="section departments-section">
@@ -247,6 +238,7 @@ export default function Home() {
       </section>
 
       {/* The Word */}
+      {sermons.length > 0 ? (
       <section className="word-section">
         <div className="container word-grid">
           <Reveal>
@@ -286,6 +278,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      ) : null}
 
       {/* Events */}
       <section className="section events-section">

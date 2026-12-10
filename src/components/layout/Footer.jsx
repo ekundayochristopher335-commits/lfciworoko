@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Instagram, Youtube, MapPin, Phone, Mail, Music2 } from "lucide-react";
+import { Instagram, Youtube, MapPin, Phone, Mail, Music2, Globe2 } from "lucide-react";
 import { useChurch } from "../../lib/useChurch";
 import WhatsAppIcon from "./WhatsAppIcon";
 
@@ -25,8 +25,8 @@ export default function Footer() {
           </Link>
           <p>{church.description}</p>
           <div className="socials">
-            {socials.map((s) => {
-              const Icon = socialIcon[s.icon];
+            {socials.filter((s) => s.href).map((s) => {
+              const Icon = socialIcon[s.icon] || Globe2;
               return (
                 <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.name}>
                   <Icon />
@@ -64,7 +64,7 @@ export default function Footer() {
           <p className="footer-contact"><Mail size={15} /> {church.email}</p>
           <div className="footer-times">
             <h4>Sunday Services</h4>
-            {serviceTimes[0].times.map((t) => (
+            {(serviceTimes[0]?.times || []).map((t) => (
               <p key={t}>{t}</p>
             ))}
           </div>

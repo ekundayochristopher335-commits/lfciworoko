@@ -18,6 +18,9 @@ export async function getPublicData() {
     supabase.from("homepage_sections").select("*").eq("enabled",true).order("sort"),
     supabase.from("site_content").select("*"),
   ]);
+  if ([settings,services,events,sermons,ministries,leadership,testimonies,albums,socials,nav,sections,content].some(result=>result.error) || !settings.data) {
+    return shapeFallback(seed);
+  }
   const s=settings.data||{}; const phone=s.phone_raw||"2348129374001";
   const whatsappLink=(m)=>`https://wa.me/${phone}${m?`?text=${encodeURIComponent(m)}`:""}`;
   const shapedEvents=(events.data||[]).map(e=>{const o=nextOccurrence(e);let t=e.title;if(/yearly/.test(e.recurrence||"")&&o.raw&&!/\d{4}/.test(t))t=`${t} ${o.raw.getFullYear()}`;return{...e,title:t,date:o.date||e.start_time,time:e.start_time,href:e.registration_url,videoId:e.youtube_id,image:e.image,text:e.description,featured:e.featured};});
@@ -28,7 +31,9 @@ export async function getPublicData() {
   const galleryImages=[];(albums.data||[]).forEach(a=>(a.gallery_images||[]).forEach(i=>galleryImages.push({src:i.src,alt:i.alt||`${a.title} photo`})));
   const siteContent={};(content.data||[]).forEach(c=>{siteContent[c.key]=c.body;});
   const homepageSections={};(sections.data||[]).forEach(sec=>{homepageSections[sec.key]=sec;});
-  return{_fromDb:true,church:{name:s.name,fullName:s.full_name,branch:s.branch,network:s.network,tagline:s.tagline,description:s.description,location:s.location,locationShort:s.location_short,phoneDisplay:s.phone_display,phoneRaw:s.phone_raw,email:s.email},whatsappLink,whatsappChannel:"https://whatsapp.com/channel/0029Vb8EeZdAu3aTqHxMdA1L",socials:socials.data||[],serviceTimes:(services.data||[]).map(x=>({day:x.name,title:x.title,times:x.times,icon:x.icon,highlight:x.highlight})),departments:shapedMin,leadership:shapedLead,sermons:shapedSermons,events:shapedEvents,testimonies:shapedTest,giving:s.giving||{},imNewSteps:s.im_new_steps||[],alumni:s.alumni||{},galleryImages,liveStream:s.live_stream||{},stats:s.stats||[],navItems:nav.data||[],homepageSections,siteContent,settings:s};
+  const giving=s.giving||{};
+  const alumni=s.alumni||{};
+  return{_fromDb:true,church:{name:s.name,fullName:s.full_name,branch:s.branch,network:s.network,tagline:s.tagline,description:s.description,location:s.location,locationShort:s.location_short,phoneDisplay:s.phone_display,phoneRaw:s.phone_raw,email:s.email},whatsappLink,whatsappChannel:"https://whatsapp.com/channel/0029Vb8EeZdAu3aTqHxMdA1L",socials:(socials.data||[]).map(x=>({name:x.platform,href:x.url,icon:x.icon})),serviceTimes:(services.data||[]).map(x=>({day:x.name,title:x.title,times:Array.isArray(x.times)?x.times:[],icon:x.icon,highlight:x.highlight})),departments:shapedMin,leadership:shapedLead,sermons:shapedSermons,events:shapedEvents,testimonies:shapedTest,giving:{...giving,options:Array.isArray(giving.options)?giving.options:[],bank:Array.isArray(giving.bank)?giving.bank:[]},imNewSteps:Array.isArray(s.im_new_steps)?s.im_new_steps:[],alumni:{...alumni,highlights:Array.isArray(alumni.highlights)?alumni.highlights:[]},galleryImages,liveStream:s.live_stream||{},stats:Array.isArray(s.stats)?s.stats:[],navItems:nav.data||[],homepageSections,siteContent,settings:s};
 }
 
 function shapeFallback(f){const whatsappLink=(m)=>`https://wa.me/${f.church.phoneRaw}${m?`?text=${encodeURIComponent(m)}`:""}`;return{_fromDb:false,...f,whatsappLink,navItems:[{label:"Home",path:"/"},{label:"About",path:"/about"},{label:"Ministries",path:"/ministries"},{label:"Sermons",path:"/sermons"},{label:"Events",path:"/events"},{label:"Gallery",path:"/gallery"},{label:"Give",path:"/give"},{label:"Contact",path:"/contact"}],homepageSections:{},siteContent:{},settings:{}};}
