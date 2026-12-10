@@ -92,9 +92,9 @@ export const FormFields = {
       </select>
     </Field>
   ),
-  Actions: ({ onSave, onCancel, saving }) => (
+  Actions: ({ onSave, onCancel, saving, disabled = false }) => (
     <div className="admin-form-actions">
-      <button className="admin-btn admin-btn-primary" onClick={onSave} disabled={saving}>{saving ? "Saving…" : "Save"}</button>
+      <button className="admin-btn admin-btn-primary" onClick={onSave} disabled={saving || disabled}>{saving ? "Saving…" : "Save"}</button>
       <button className="admin-btn" onClick={onCancel}>Cancel</button>
     </div>
   ),

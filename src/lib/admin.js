@@ -85,8 +85,16 @@ export const submitPrayerRequest = async (p) => { if (!isCmsConfigured) return {
 export const submitTestimony = async (p) => { if (!isCmsConfigured) return { error: "CMS not configured" }; const { error } = await supabase.from("testimonies").insert({ ...p, status: "pending" }); return { error: error?.message }; };
 
 /* ---------- SETTINGS / SOCIAL / NAV / SECTIONS / CONTENT ---------- */
-export const getSettings = async () => { await authed(); const { data } = await supabase.from("site_settings").select("*").eq("id", 1).maybeSingle(); return data || {}; };
-export const saveSettings = async (p) => { await authed(); const { data, error } = await supabase.from("site_settings").update(p).eq("id", 1).select("id").maybeSingle(); return { error: error?.message || (!data ? "Site settings row is missing." : null) }; };
+export const getSettings = async () => { await authed(); const { data, error } = await supabase.from("site_settings").select("*").eq("id", 1).maybeSingle(); if (error) throw error; if (!data) throw new Error("Site settings row is missing."); return data; };
+export const saveSettings = async (p) => {
+  const role = await authed();
+  if (!["super_admin", "content_admin"].includes(role)) return { error: `The ${role} role cannot edit General Settings. Ask a Super Admin to change your role.` };
+  const { data, error } = await supabase.from("site_settings").update(p).eq("id", 1).select("id").maybeSingle();
+  if (error) return { error: error.message };
+  if (data) return { error: null };
+  const { data: existing } = await supabase.from("site_settings").select("id").eq("id", 1).maybeSingle();
+  return { error: existing ? "Your account could not update General Settings. Check its profile and database policies." : "Site settings row is missing." };
+};
 export const listSocialLinks = async () => { await authed(); const { data } = await supabase.from("social_links").select("*").order("sort"); return data || []; };
 export const saveSocialLink = (p) => upsertRow("social_links", p);
 export const deleteSocialLink = async (id) => { await authed(); const { error } = await supabase.from("social_links").delete().eq("id", id); return { error: error?.message }; };
