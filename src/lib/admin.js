@@ -138,8 +138,8 @@ export const deleteTestimony = async (id, hard = false) => { await authed(); ret
 export const restoreTestimony = (id) => restoreRow("testimonies", id);
 
 /* ---------- GALLERY ---------- */
-export const listAlbums = async () => { await authed(); const { data } = await supabase.from("gallery_albums").select("*, gallery_images(*)").order("created_at", { ascending: false }); return data || []; };
-export const saveAlbum = (p) => upsertRow("gallery_albums", p);
+export const listAlbums = async () => { await authed(); const { data, error } = await supabase.from("gallery_albums").select("*, gallery_images(*)").order("created_at", { ascending: false }); if (error) throw error; return data || []; };
+export const saveAlbum = (p) => { const { gallery_images, ...album } = p; return upsertRow("gallery_albums", album); };
 export const deleteAlbum = async (id, hard = false) => { await authed(); return hard ? hardDelete("gallery_albums", id) : softDelete("gallery_albums", id); };
 export const saveImage = (p) => upsertRow("gallery_images", p);
 export const deleteImage = async (id) => { await authed(); const { error } = await supabase.from("gallery_images").delete().eq("id", id); return { error: error?.message }; };

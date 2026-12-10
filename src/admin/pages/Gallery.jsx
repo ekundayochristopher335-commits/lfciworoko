@@ -7,7 +7,7 @@ export default function Gallery() {
   const [editing, setEditing] = useState(null);
   const [msg, setMsg] = useState("");
 
-  const load = async () => { try { setAlbums(await api.listAlbums()); } catch {} };
+  const load = async () => { try { setAlbums(await api.listAlbums()); } catch (error) { setMsg("Error: " + error.message); } };
   useEffect(() => { load(); }, []);
 
   const saveAlbum = async (data) => {
@@ -21,7 +21,7 @@ export default function Gallery() {
     return (
       <div className="admin-page">
         <div className="admin-page-header"><button className="admin-btn" onClick={() => setEditing(null)}>← Back</button><h1>{editing.id ? "Edit Album" : "New Album"}</h1></div>
-        {msg && <div className="admin-alert admin-alert-success">{msg}</div>}
+        {msg && <div className={`admin-alert ${msg.startsWith("Error") ? "admin-alert-error" : "admin-alert-success"}`}>{msg}</div>}
         <AlbumForm row={editing} onSave={saveAlbum} onCancel={() => setEditing(null)} />
         {editing.id && <AlbumImages album={editing} onChange={load} />}
       </div>
@@ -31,6 +31,7 @@ export default function Gallery() {
   return (
     <div className="admin-page">
       <div className="admin-page-header"><h1>Gallery</h1><button className="admin-btn admin-btn-primary" onClick={() => setEditing({ title: "", description: "", cover_image: "", status: "draft" })}>+ New Album</button></div>
+      {msg && <div className={`admin-alert ${msg.startsWith("Error") ? "admin-alert-error" : "admin-alert-success"}`}>{msg}</div>}
       {albums.length === 0 ? <div className="admin-card admin-empty">No albums yet.</div> : (
         <div className="admin-grid">
           {albums.map((a) => (
@@ -77,8 +78,10 @@ function AlbumImages({ album, onChange }) {
     for (const file of files) {
       const up = await api.uploadMediaFile(file, "gallery");
       if (up.error) { setMsg("Upload error: " + up.error); continue; }
-      await api.saveMediaRecord({ name: file.name, url: up.url, type: "image", size: file.size });
-      await api.saveImage({ album_id: album.id, src: up.url, alt: album.title, sort: images.length });
+      const image = await api.saveImage({ album_id: album.id, src: up.url, alt: album.title, sort: images.length });
+      if (image.error) { setMsg("Upload error: " + image.error); continue; }
+      const media = await api.saveMediaRecord({ name: file.name, url: up.url, type: "image", size: file.size });
+      if (media.error) setMsg("Media record error: " + media.error);
     }
     setUploading(false);
     const fresh = await api.listAlbums();
