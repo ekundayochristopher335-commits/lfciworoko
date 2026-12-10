@@ -6,10 +6,12 @@ export default function Settings() {
   const [s, setS] = useState(null);
   const [msg, setMsg] = useState("");
   const [saving, setSaving] = useState(false);
+  const [uploading, setUploading] = useState(false);
 
   useEffect(() => { (async () => { try { setS(await api.getSettings()); } catch {} })(); }, []);
 
   const save = async () => {
+    if (uploading || saving) return;
     setSaving(true); setMsg("");
     const { id, created_at, updated_at, ...rest } = s;
     const { error } = await api.saveSettings(rest);
@@ -17,7 +19,7 @@ export default function Settings() {
     setMsg(error ? "Error: " + error : "Settings saved successfully.");
   };
 
-  const set = (k) => (v) => setS({ ...s, [k]: v });
+  const set = (k) => (v) => setS((current) => ({ ...current, [k]: v }));
 
   if (!s) return <div className="admin-page"><div className="admin-loading">Loading…</div></div>;
 
@@ -42,8 +44,8 @@ export default function Settings() {
         <h2 style={{ marginTop: 24 }}>SEO</h2>
         <FormFields.Text label="SEO Title" value={s.seo_title} onChange={set("seo_title")} />
         <FormFields.Text label="SEO Description" value={s.seo_description} onChange={set("seo_description")} textarea />
-        <FormFields.Text label="Social sharing image" value={s.og_image} onChange={set("og_image")} />
-        <FormFields.Actions onSave={save} onCancel={() => {}} saving={saving} />
+        <FormFields.Image label="Social sharing image" value={s.og_image} folder="settings" onChange={set("og_image")} onUploadingChange={setUploading} />
+        <FormFields.Actions onSave={save} onCancel={() => {}} saving={saving || uploading} />
       </div>
     </div>
   );

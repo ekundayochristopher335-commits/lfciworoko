@@ -11,7 +11,7 @@ export default function Activity() {
       <div className="admin-page-header"><h1>Activity Log</h1></div>
       {loading ? <div className="admin-loading">Loading…</div> : rows.length === 0 ? <div className="admin-card admin-empty">No activity yet.</div> : (
         <div className="admin-table-wrap"><table className="admin-table"><thead><tr><th>User</th><th>Action</th><th>Content</th><th>Date</th></tr></thead><tbody>
-          {rows.map((a) => (<tr key={a.id}><td>{a.user_name}</td><td>{a.action} {a.subject_type}</td><td>{a.subject_title || "—"}</td><td><small>{new Date(a.created_at).toLocaleString()}</small></td></tr>))}
+          {rows.map((a) => (<tr key={a.id}><td data-label="User">{a.user_name}</td><td data-label="Action">{a.action} {a.subject_type}</td><td data-label="Content">{a.subject_title || "—"}</td><td data-label="Date"><small>{new Date(a.created_at).toLocaleString()}</small></td></tr>))}
         </tbody></table></div>
       )}
     </div>

@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useAdminAuth } from "./AdminAuth";
 import { isCmsConfigured } from "../lib/supabase";
 
@@ -31,16 +31,30 @@ const NAV = [
 export default function AdminLayout() {
   const { user, role, logout } = useAdminAuth();
   const nav = useNavigate();
+  const location = useLocation();
   const [open, setOpen] = useState(false);
 
-  const handleLogout = async () => { await logout(); nav("/admin/login"); };
+  useEffect(() => { setOpen(false); }, [location.pathname]);
+  useEffect(() => {
+    if (!open) return;
+    const closeOnEscape = (event) => { if (event.key === "Escape") setOpen(false); };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [open]);
+
+  const handleLogout = async () => { setOpen(false); await logout(); nav("/admin/login"); };
 
   return (
     <div className="admin-shell">
-      <button className="admin-mobile-toggle" onClick={() => setOpen(!open)} aria-label="Toggle menu">☰</button>
-      <aside className={`admin-sidebar ${open ? "open" : ""}`}>
+      <div className="admin-mobile-bar">
+        <button type="button" className="admin-mobile-toggle" onClick={() => setOpen(true)} aria-label="Open admin menu" aria-expanded={open} aria-controls="admin-navigation">☰</button>
+        <strong>LFC Iworoko Admin</strong>
+      </div>
+      {open && <button type="button" className="admin-sidebar-backdrop" aria-label="Close admin menu" onClick={() => setOpen(false)} />}
+      <aside id="admin-navigation" aria-label="Admin navigation" className={`admin-sidebar ${open ? "open" : ""}`}>
         <div className="admin-brand">
-          <Link to="/admin"><strong>LFC Iworoko</strong><small>Admin</small></Link>
+          <Link to="/admin" onClick={() => setOpen(false)}><strong>LFC Iworoko</strong><small>Admin</small></Link>
+          <button type="button" className="admin-sidebar-close" aria-label="Close admin menu" onClick={() => setOpen(false)}>×</button>
         </div>
         <nav className="admin-nav">
           {NAV.map((section, i) =>

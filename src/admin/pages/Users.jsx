@@ -24,8 +24,8 @@ export default function Users() {
       <p className="admin-note">To create a new administrator, add the user in your Supabase project's Authentication dashboard, then assign their role here.</p>
       <div className="admin-table-wrap"><table className="admin-table"><thead><tr><th>Name</th><th>Role</th><th>Status</th><th>Change Role</th></tr></thead><tbody>
         {rows.map((r) => (
-          <tr key={r.id}><td>{r.full_name || "—"}</td><td><span className="admin-badge">{r.role}</span></td><td>{r.is_active ? "Active" : "Inactive"}</td>
-            <td><select value={r.role} onChange={(e) => changeRole(r.id, e.target.value)}>{ROLES.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}</select></td>
+          <tr key={r.id}><td data-label="Name">{r.full_name || "—"}</td><td data-label="Role"><span className="admin-badge">{r.role}</span></td><td data-label="Status">{r.is_active ? "Active" : "Inactive"}</td>
+            <td data-label="Change Role"><select value={r.role} onChange={(e) => changeRole(r.id, e.target.value)}>{ROLES.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}</select></td>
           </tr>
         ))}
       </tbody></table></div>

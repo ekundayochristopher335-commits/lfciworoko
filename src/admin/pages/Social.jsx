@@ -31,7 +31,7 @@ export default function Social() {
       <div className="admin-page-header"><h1>Social Media</h1><button className="admin-btn admin-btn-primary" onClick={() => setEditing({ platform: "", url: "", icon: "", sort: 99, visible: true })}>+ Add Link</button></div>
       {rows.length === 0 ? <div className="admin-card admin-empty">No social links.</div> : (
         <div className="admin-table-wrap"><table className="admin-table"><thead><tr><th>Platform</th><th>URL</th><th>Icon</th><th>Visible</th><th>Actions</th></tr></thead><tbody>
-          {rows.map((r) => (<tr key={r.id}><td><strong>{r.platform}</strong></td><td><small>{r.url}</small></td><td>{r.icon}</td><td>{r.visible ? "Yes" : "No"}</td><td className="admin-row-actions"><button className="admin-btn admin-btn-sm" onClick={() => setEditing(r)}>Edit</button><button className="admin-btn admin-btn-sm admin-btn-danger" onClick={() => remove(r.id)}>Remove</button></td></tr>))}
+          {rows.map((r) => (<tr key={r.id}><td data-label="Platform"><strong>{r.platform}</strong></td><td data-label="URL"><small>{r.url}</small></td><td data-label="Icon">{r.icon}</td><td data-label="Visible">{r.visible ? "Yes" : "No"}</td><td data-label="Actions" className="admin-row-actions"><button className="admin-btn admin-btn-sm" onClick={() => setEditing(r)}>Edit</button><button className="admin-btn admin-btn-sm admin-btn-danger" onClick={() => remove(r.id)}>Remove</button></td></tr>))}
         </tbody></table></div>
       )}
     </div>

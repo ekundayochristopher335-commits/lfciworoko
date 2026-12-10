@@ -20,13 +20,13 @@ export default function Events() {
       searchKeys: ["title", "location"],
       defaultNewRow: () => ({ slug: "", title: "", subtitle: "", description: "", image: "", start_time: "", location: "", category: "Church", recurrence: "none", featured: false, status: "draft" }),
       columns: [{ key: "title", label: "Title" }, { key: "location", label: "Location" }, { key: "recurrence", label: "Recurrence" }],
-      renderForm: ({ row, setRow, onSave, onCancel, saving }) => (
+      renderForm: ({ row, setRow, onSave, onCancel, saving, onUploadingChange }) => (
         <div className="admin-card admin-form">
           <FormFields.Text label="Title" value={row.title} onChange={(v) => setRow({ ...row, title: v, slug: row.slug || v.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "") })} required />
           <FormFields.Text label="Slug" value={row.slug} onChange={(v) => setRow({ ...row, slug: v })} required />
           <FormFields.Text label="Subtitle" value={row.subtitle} onChange={(v) => setRow({ ...row, subtitle: v })} />
           <FormFields.Text label="Description" value={row.description} onChange={(v) => setRow({ ...row, description: v })} textarea />
-          <FormFields.Text label="Image URL" value={row.image} onChange={(v) => setRow({ ...row, image: v })} />
+          <FormFields.Image label="Event image" value={row.image} folder="events" onChange={(v) => setRow((current) => ({ ...current, image: v }))} onUploadingChange={onUploadingChange} />
           <FormFields.Text label="Time" value={row.start_time} onChange={(v) => setRow({ ...row, start_time: v })} />
           <FormFields.Text label="Location" value={row.location} onChange={(v) => setRow({ ...row, location: v })} />
           <FormFields.Text label="Category" value={row.category} onChange={(v) => setRow({ ...row, category: v })} />

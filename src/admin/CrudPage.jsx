@@ -12,6 +12,7 @@ export default function CrudPage({ config }) {
   const [search, setSearch] = useState("");
   const [editing, setEditing] = useState(null);
   const [saving, setSaving] = useState(false);
+  const [uploading, setUploading] = useState(false);
   const [msg, setMsg] = useState("");
 
   const load = useCallback(async () => { setLoading(true); try { setRows(await configRef.current.list(filter)); } catch (error) { setRows([]); setMsg(`Error: ${error.message}`); } setLoading(false); }, [filter]);
@@ -23,7 +24,7 @@ export default function CrudPage({ config }) {
   const openEdit = (row) => { setEditing(row); setSearchParams({ ...Object.fromEntries(searchParams), edit: row.id }); };
   const flash = async (error, ok) => { if (error) { setMsg("Error: " + error); return; } setMsg(ok); setEditing(null); const p = new URLSearchParams(searchParams); p.delete("edit"); p.delete("new"); setSearchParams(p); await load(); };
 
-  const handleSave = async (d) => { setSaving(true); setMsg(""); const { error } = await config.save(d); setSaving(false); await flash(error, `${config.entity} saved.`); };
+  const handleSave = async (d) => { if (uploading || saving) return; setSaving(true); setMsg(""); const { error } = await config.save(d); setSaving(false); await flash(error, `${config.entity} saved.`); };
   const handleDelete = async (row, hard) => { if (!confirm(hard ? "Permanently delete? This cannot be undone." : "Move to trash?")) return; const { error } = await config.remove(row.id, hard); if (!error) await load(); else setMsg("Error: " + error); };
   const handleRestore = async (row) => { const { error } = await config.restore(row.id); if (!error) await load(); };
   const togglePublish = async (row) => { const field = config.statusField || "status"; const cur = row[field]; const next = config.toggleMap ? config.toggleMap[cur] : (cur === "published" ? "draft" : "published"); const { error } = await config.save({ ...row, [field]: next }); if (!error) await load(); };
@@ -35,7 +36,7 @@ export default function CrudPage({ config }) {
   if (editing) {
     return (<div className="admin-page"><div className="admin-page-header"><button className="admin-btn" onClick={closeForm}>← Back</button><h1>{editing === "new" ? `New ${config.entity}` : `Edit ${config.entity}`}</h1></div>
       {msg && <div className={`admin-alert ${msg.startsWith("Error") ? "admin-alert-error" : "admin-alert-success"}`}>{msg}</div>}
-      {config.renderForm({ row: editing === "new" ? config.defaultNewRow() : editing, setRow: (fn) => setEditing((prev) => (typeof fn === "function" ? fn(prev) : fn)), onSave: handleSave, onCancel: closeForm, saving })}</div>);
+      {config.renderForm({ row: editing === "new" ? config.defaultNewRow() : editing, setRow: (fn) => setEditing((prev) => (typeof fn === "function" ? fn(prev === "new" ? config.defaultNewRow() : prev) : fn)), onSave: handleSave, onCancel: closeForm, saving: saving || uploading, onUploadingChange: setUploading })}</div>);
   }
 
   return (
@@ -50,9 +51,9 @@ export default function CrudPage({ config }) {
         <div className="admin-table-wrap"><table className="admin-table"><thead><tr>{config.columns.map((c) => <th key={c.key}>{c.label}</th>)}<th>Status</th><th style={{ width: 220 }}></th></tr></thead><tbody>
           {filtered.map((row) => { const status = getStatus(row); return (
             <tr key={row.id} className={row.deleted_at ? "admin-row-deleted" : ""}>
-              {config.columns.map((c) => <td key={c.key}>{c.render ? c.render(row[c.key], row) : row[c.key] || "—"}</td>)}
-              <td><StatusBadge status={status} /></td>
-              <td className="admin-row-actions"><RowActions row={row} status={status} config={config} onEdit={openEdit} onDelete={handleDelete} onRestore={handleRestore} onToggle={togglePublish} /></td>
+              {config.columns.map((c) => <td key={c.key} data-label={c.label}>{c.render ? c.render(row[c.key], row) : row[c.key] || "—"}</td>)}
+              <td data-label="Status"><StatusBadge status={status} /></td>
+              <td data-label="Actions" className="admin-row-actions"><RowActions row={row} status={status} config={config} onEdit={openEdit} onDelete={handleDelete} onRestore={handleRestore} onToggle={togglePublish} /></td>
             </tr>); })}
         </tbody></table></div>
       )}

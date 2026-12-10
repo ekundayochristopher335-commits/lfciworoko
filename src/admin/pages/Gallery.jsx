@@ -53,15 +53,16 @@ export default function Gallery() {
 
 function AlbumForm({ row, onSave, onCancel }) {
   const [r, setR] = useState(row);
-  const set = (k) => (v) => setR({ ...r, [k]: v });
+  const [uploading, setUploading] = useState(false);
+  const set = (k) => (v) => setR((current) => ({ ...current, [k]: v }));
   return (
     <div className="admin-card admin-form">
       <FormFields.Text label="Title" value={r.title} onChange={set("title")} required />
       <FormFields.Text label="Description" value={r.description} onChange={set("description")} textarea />
-      <FormFields.Text label="Cover image URL" value={r.cover_image} onChange={set("cover_image")} />
+      <FormFields.Image label="Cover image" value={r.cover_image} folder="gallery" onChange={set("cover_image")} onUploadingChange={setUploading} />
       <FormFields.Select label="Status" value={r.status} onChange={set("status")} options={[{value:"draft",label:"Draft"},{value:"published",label:"Published"},{value:"archived",label:"Archived"}]} />
       <FormFields.Checkbox label="Featured" checked={r.featured} onChange={(v) => setR({ ...r, featured: v })} />
-      <FormFields.Actions onSave={() => onSave(r)} onCancel={onCancel} saving={false} />
+      <FormFields.Actions onSave={() => { if (!uploading) onSave(r); }} onCancel={onCancel} saving={uploading} />
     </div>
   );
 }
@@ -96,7 +97,7 @@ function AlbumImages({ album, onChange }) {
     <div className="admin-card">
       <h2>Images</h2>
       {msg && <div className="admin-alert admin-alert-error">{msg}</div>}
-      <label className="admin-btn admin-btn-block">{uploading ? "Uploading…" : "Upload images"}<input type="file" multiple accept="image/*" onChange={upload} hidden /></label>
+      <label className="admin-btn admin-btn-block">{uploading ? "Uploading…" : "Upload images"}<input type="file" multiple accept="image/jpeg,image/png,image/webp,image/gif" onChange={upload} hidden /></label>
       <div className="admin-gallery-grid">
         {images.map((img) => (
           <div key={img.id} className="admin-gallery-item">

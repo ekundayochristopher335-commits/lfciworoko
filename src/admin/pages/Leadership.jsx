@@ -13,12 +13,12 @@ export default function Leadership() {
       searchKeys: ["name", "role"],
       defaultNewRow: () => ({ name: "", role: "", bio: "", image: "", socials: {}, sort: 99, active: true }),
       columns: [{ key: "name", label: "Name" }, { key: "role", label: "Role" }],
-      renderForm: ({ row, setRow, onSave, onCancel, saving }) => (
+      renderForm: ({ row, setRow, onSave, onCancel, saving, onUploadingChange }) => (
         <div className="admin-card admin-form">
           <FormFields.Text label="Name" value={row.name} onChange={(v) => setRow({ ...row, name: v })} required />
           <FormFields.Text label="Role" value={row.role} onChange={(v) => setRow({ ...row, role: v })} />
           <FormFields.Text label="Biography" value={row.bio} onChange={(v) => setRow({ ...row, bio: v })} textarea />
-          <FormFields.Text label="Image URL" value={row.image} onChange={(v) => setRow({ ...row, image: v })} />
+          <FormFields.Image label="Leader image" value={row.image} folder="leadership" onChange={(v) => setRow((current) => ({ ...current, image: v }))} onUploadingChange={onUploadingChange} />
           <FormFields.Number label="Sort order" value={row.sort} onChange={(v) => setRow({ ...row, sort: Number(v) })} />
           <FormFields.Checkbox label="Active" checked={row.active} onChange={(v) => setRow({ ...row, active: v })} />
           <FormFields.Actions onSave={() => onSave(row)} onCancel={onCancel} saving={saving} />

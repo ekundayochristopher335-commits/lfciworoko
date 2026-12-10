@@ -22,10 +22,11 @@ export default function Prayer() {
         <div className="admin-table-wrap"><table className="admin-table"><thead><tr><th>From</th><th>Request</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead><tbody>
           {rows.map((r) => (
             <tr key={r.id}>
-              <td><strong>{r.name || "Anonymous"}</strong><br /><small>{r.contact}</small></td>
-              <td>{r.request}<br /><small>{new Date(r.created_at).toLocaleString()}</small></td>
-              <td><span className={`admin-badge admin-badge-${r.status}`}>{r.status.replace("_", " ")}</span></td>
-              <td className="admin-row-actions">
+              <td data-label="From"><strong>{r.name || "Anonymous"}</strong><br /><small>{r.contact}</small></td>
+              <td data-label="Request">{r.request}</td>
+              <td data-label="Date"><small>{new Date(r.created_at).toLocaleString()}</small></td>
+              <td data-label="Status"><span className={`admin-badge admin-badge-${r.status}`}>{r.status.replace("_", " ")}</span></td>
+              <td data-label="Actions" className="admin-row-actions">
                 {r.status === "new" && <button className="admin-btn admin-btn-sm" onClick={() => setStatus(r.id, "read")}>Read</button>}
                 {(r.status === "new" || r.status === "read") && <button className="admin-btn admin-btn-sm admin-btn-primary" onClick={() => setStatus(r.id, "prayed_for")}>Prayed For</button>}
                 <button className="admin-btn admin-btn-sm" onClick={() => setStatus(r.id, "archived")}>Archive</button>

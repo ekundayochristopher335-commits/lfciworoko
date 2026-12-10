@@ -15,14 +15,14 @@ export default function Sermons() {
       searchKeys: ["title", "speaker"],
       defaultNewRow: () => ({ slug: "", title: "", speaker: "Bishop David Oyedepo", category: "Faith", description: "", image: "", duration: "Watch on YouTube", youtube_url: "", youtube_id: "", status: "draft" }),
       columns: [{ key: "title", label: "Title" }, { key: "speaker", label: "Speaker" }, { key: "category", label: "Category" }],
-      renderForm: ({ row, setRow, onSave, onCancel, saving }) => (
+      renderForm: ({ row, setRow, onSave, onCancel, saving, onUploadingChange }) => (
         <div className="admin-card admin-form">
           <FormFields.Text label="Title" value={row.title} onChange={(v) => setRow({ ...row, title: v, slug: row.slug || v.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "") })} required />
           <FormFields.Text label="Slug" value={row.slug} onChange={(v) => setRow({ ...row, slug: v })} required />
           <FormFields.Text label="Speaker" value={row.speaker} onChange={(v) => setRow({ ...row, speaker: v })} />
           <FormFields.Text label="Category" value={row.category} onChange={(v) => setRow({ ...row, category: v })} />
           <FormFields.Text label="Description" value={row.description} onChange={(v) => setRow({ ...row, description: v })} textarea />
-          <FormFields.Text label="Image URL" value={row.image} onChange={(v) => setRow({ ...row, image: v })} />
+          <FormFields.Image label="Sermon image" value={row.image} folder="sermons" onChange={(v) => setRow((current) => ({ ...current, image: v }))} onUploadingChange={onUploadingChange} />
           <FormFields.Text label="YouTube URL" value={row.youtube_url} onChange={(v) => setRow({ ...row, youtube_url: v, youtube_id: (v.match(/(?:v=|\.be\/)([\w-]+)/)||[])[1] || row.youtube_id })} />
           <FormFields.Text label="Video ID" value={row.youtube_id} onChange={(v) => setRow({ ...row, youtube_id: v })} />
           <FormFields.Text label="Audio URL" value={row.audio_url} onChange={(v) => setRow({ ...row, audio_url: v })} />
