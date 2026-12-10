@@ -8,7 +8,8 @@ import usePageTitle from "../hooks/usePageTitle";
 const optionIcon = { gem: Gem, sprout: Sprout, flame: Flame };
 
 export default function Give() {
-  const { giving, church, whatsappLink } = useChurch();
+  const { giving, church, whatsappLink, siteContent } = useChurch();
+  const giveContent = siteContent.give_page || {};
   usePageTitle("Give");
   const [copied, setCopied] = useState(null);
 
@@ -27,7 +28,7 @@ export default function Give() {
       <PageHero
         eyebrow="Give"
         title="Giving Is An Act Of Worship"
-        text="Honour the Lord with your substance, sow into the work of the kingdom, and help create room for ministry and community impact."
+        text={giveContent.intro || "Honour the Lord with your substance, sow into the work of the kingdom, and help create room for ministry and community impact."}
         image="https://images.unsplash.com/photo-1473177104440-ffee2f376098?auto=format&fit=crop&w=2000&q=90"
       />
       <section className="section">
@@ -54,11 +55,8 @@ export default function Give() {
             <Reveal>
               <span className="eyebrow">Your Generosity</span>
               <h2>Give with purpose.</h2>
-              <p>{giving.verse}</p>
-              <p>
-                Every gift — tithe, offering, or special seed — is received with thanksgiving and applied faithfully
-                to the work of God in Iworoko and beyond.
-              </p>
+              <p>{giveContent.verse || giving.verse}</p>
+              <p>{giveContent.note || "Every gift — tithe, offering, or special seed — is received with thanksgiving and applied faithfully to the work of God in Iworoko and beyond."}</p>
               <div className="giving-points">
                 <span>
                   <Heart size={17} /> Worship

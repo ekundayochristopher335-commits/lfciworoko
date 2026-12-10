@@ -22,7 +22,7 @@ create table if not exists public.profiles (
 
 create or replace function public.current_role() returns text
 language sql stable security definer as $$
-  select coalesce((select role from public.profiles where id = (select auth.uid())), '')
+  select coalesce((select role from public.profiles where id = (select auth.uid()) and is_active = true), '')
 $$;
 
 create or replace function public.is_admin() returns boolean

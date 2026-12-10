@@ -8,7 +8,8 @@ import usePageTitle from "../hooks/usePageTitle";
 const storyImage = "https://images.unsplash.com/photo-1510590337019-5ef8d3d32116?auto=format&fit=crop&w=1600&q=90";
 
 export default function About() {
-  const { church, leadership, stats } = useChurch();
+  const { church, leadership, stats, siteContent } = useChurch();
+  const aboutContent = siteContent.about_page || {};
   usePageTitle("About Us");
   return (
     <>
@@ -30,16 +31,7 @@ export default function About() {
             </h2>
           </Reveal>
           <Reveal>
-            <p>
-              Living Faith Church (Winners Chapel) Iworoko is a branch of Living Faith Church Worldwide, founded in
-              1981 under the visionary leadership of Bishop David O. Oyedepo. We are a vibrant community where lives
-              are transformed through the power of God's word.
-            </p>
-            <p>
-              We believe in the covenant of prosperity, divine health, and supernatural breakthroughs. As a church in
-              a school area, our family is made up of students, young alumni, and school-area families — and every
-              service is an encounter with the living God.
-            </p>
+            <p>{aboutContent.story || church.description}</p>
           </Reveal>
         </div>
       </section>
@@ -91,11 +83,7 @@ export default function About() {
             </h2>
           </Reveal>
           <Reveal>
-            <p>
-              Iworoko is a school area, and graduates are a vital part of our family. From Graduate Fellowship to
-              Campus Mentor Teams, our alumni stay connected, mentor students, and keep the campus church thriving
-              beyond graduation.
-            </p>
+            <p>{aboutContent.alumni || "Iworoko is a school area, and graduates are a vital part of our family. From Graduate Fellowship to Campus Mentor Teams, our alumni stay connected, mentor students, and keep the campus church thriving beyond graduation."}</p>
             <Link className="text-link" to="/alumni">
               Explore Our Alumni Ministry <ArrowRight size={15} />
             </Link>

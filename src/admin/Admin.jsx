@@ -21,9 +21,9 @@ import Activity from "./pages/Activity";
 
 /* Pathless layout route: guards auth, renders the sidebar shell. */
 function RequireAdmin() {
-  const { user, loading } = useAdminAuth();
+  const { user, role, loading } = useAdminAuth();
   if (loading) return <div className="admin-loading" style={{ padding: 60 }}>Loading…</div>;
-  if (!user) return <Navigate to="/admin/login" replace />;
+  if (!user || !role) return <Navigate to="/admin/login" replace />;
   return <AdminLayout />;
 }
 

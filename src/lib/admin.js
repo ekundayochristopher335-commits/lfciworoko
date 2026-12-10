@@ -20,11 +20,11 @@ const touch = () => ({ deleted_at: new Date().toISOString() });
 
 const qByStatus = (table, filter) => {
   let q = supabase.from(table).select("*").order("created_at", { ascending: false });
+  q = filter === "trash" ? q.not("deleted_at", "is", null) : q.is("deleted_at", null);
   if (filter === "published") q = q.eq("status", "published");
   else if (filter === "draft") q = q.eq("status", "draft");
   else if (filter === "archived") q = q.eq("status", "archived");
   else if (filter === "pending") q = q.eq("status", "pending");
-  else if (filter === "trash") q = q.not("deleted_at", "is", null);
   return q;
 };
 
@@ -42,7 +42,7 @@ const restoreRow = async (table, id) => {
 };
 
 /* ---------- SERVICES ---------- */
-export const listServices = async () => { await authed(); const { data } = await supabase.from("services").select("*").order("sort"); return data || []; };
+export const listServices = async (filter = "all") => { await authed(); let q = supabase.from("services").select("*").order("sort"); q = filter === "trash" ? q.not("deleted_at", "is", null) : q.is("deleted_at", null); const { data, error } = await q; if (error) throw error; return data || []; };
 export const saveService = (p) => upsertRow("services", p);
 export const deleteService = async (id, hard = false) => { await authed(); return hard ? hardDelete("services", id) : softDelete("services", id); };
 export const restoreService = (id) => restoreRow("services", id);
@@ -60,13 +60,13 @@ export const deleteSermon = async (id, hard = false) => { await authed(); return
 export const restoreSermon = (id) => restoreRow("sermons", id);
 
 /* ---------- MINISTRIES ---------- */
-export const listMinistries = async () => { await authed(); const { data } = await supabase.from("ministries").select("*").order("sort"); return data || []; };
+export const listMinistries = async () => { await authed(); const { data, error } = await supabase.from("ministries").select("*").is("deleted_at", null).order("sort"); if (error) throw error; return data || []; };
 export const saveMinistry = (p) => upsertRow("ministries", p);
 export const deleteMinistry = async (id, hard = false) => { await authed(); return hard ? hardDelete("ministries", id) : softDelete("ministries", id); };
 export const restoreMinistry = (id) => restoreRow("ministries", id);
 
 /* ---------- LEADERSHIP ---------- */
-export const listLeadership = async () => { await authed(); const { data } = await supabase.from("leadership").select("*").order("sort"); return data || []; };
+export const listLeadership = async () => { await authed(); const { data, error } = await supabase.from("leadership").select("*").is("deleted_at", null).order("sort"); if (error) throw error; return data || []; };
 export const saveLeader = (p) => upsertRow("leadership", p);
 export const deleteLeader = async (id, hard = false) => { await authed(); return hard ? hardDelete("leadership", id) : softDelete("leadership", id); };
 export const restoreLeader = (id) => restoreRow("leadership", id);
@@ -86,7 +86,7 @@ export const submitTestimony = async (p) => { if (!isCmsConfigured) return { err
 
 /* ---------- SETTINGS / SOCIAL / NAV / SECTIONS / CONTENT ---------- */
 export const getSettings = async () => { await authed(); const { data } = await supabase.from("site_settings").select("*").eq("id", 1).maybeSingle(); return data || {}; };
-export const saveSettings = async (p) => { await authed(); const { error } = await supabase.from("site_settings").update(p).eq("id", 1); return { error: error?.message }; };
+export const saveSettings = async (p) => { await authed(); const { data, error } = await supabase.from("site_settings").update(p).eq("id", 1).select("id").maybeSingle(); return { error: error?.message || (!data ? "Site settings row is missing." : null) }; };
 export const listSocialLinks = async () => { await authed(); const { data } = await supabase.from("social_links").select("*").order("sort"); return data || []; };
 export const saveSocialLink = (p) => upsertRow("social_links", p);
 export const deleteSocialLink = async (id) => { await authed(); const { error } = await supabase.from("social_links").delete().eq("id", id); return { error: error?.message }; };

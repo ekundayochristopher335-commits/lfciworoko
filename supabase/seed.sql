@@ -1,33 +1,7 @@
 -- ============================================================
 --  LIVING FAITH CHURCH IWOROKO — SEED DATA
---  Run AFTER schema.sql. Safe to re-run (idempotent).
+--  Run AFTER schema.sql on a new project only.
 -- ============================================================
-
-/* ---------------- First administrator ----------------
-   IMPORTANT: sign in at /admin and CHANGE THIS PASSWORD
-   immediately after setup. Better: delete this user and
-   create your own from the Supabase Auth dashboard, then
-   set the role in Admin → Admin Users.                */
-
-insert into auth.users (
-  instance_id, id, aud, role, email, encrypted_password, email_confirmed_at,
-  invited_at, confirmation_token, recovery_token, email_change_token_new,
-  email_change, created_at, updated_at, raw_app_meta_data, raw_user_meta_data
-) values (
-  '00000000-0000-0000-0000-000000000000',
-  '11111111-1111-1111-1111-111111111111',
-  'authenticated', 'authenticated',
-  'admin@lfciworoko.org',
-  crypt('ChangeThisPassw0rd!', gen_salt('bf', 10)),
-  now(), now(), '', '', '', '', now(), now(),
-  '{"provider":"email","providers":["email"]}',
-  '{"full_name":"Church Admin"}'
-)
-on conflict (id) do nothing;
-
-insert into public.profiles (id, full_name, role) values (
-  '11111111-1111-1111-1111-111111111111', 'Church Admin', 'super_admin')
-on conflict (id) do update set role = excluded.role;
 
 /* -------------------- SITE SETTINGS -------------------- */
 

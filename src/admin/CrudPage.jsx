@@ -1,8 +1,10 @@
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
 import { useSearchParams } from "react-router-dom";
 import { StatusBadge, RowActions } from "./ui-helpers";
 
 export default function CrudPage({ config }) {
+  const configRef = useRef(config);
+  configRef.current = config;
   const [searchParams, setSearchParams] = useSearchParams();
   const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -12,7 +14,7 @@ export default function CrudPage({ config }) {
   const [saving, setSaving] = useState(false);
   const [msg, setMsg] = useState("");
 
-  const load = useCallback(async () => { setLoading(true); try { setRows(await config.list(filter)); } catch { setRows([]); } setLoading(false); }, [config, filter]);
+  const load = useCallback(async () => { setLoading(true); try { setRows(await configRef.current.list(filter)); } catch (error) { setRows([]); setMsg(`Error: ${error.message}`); } setLoading(false); }, [filter]);
   useEffect(() => { load(); }, [load]);
   useEffect(() => { const edit = searchParams.get("edit"); const n = searchParams.get("new"); if (n) setEditing("new"); else if (edit) { const r = rows.find((x) => x.id === edit); if (r) setEditing(r); } }, [searchParams, rows]);
 

@@ -6,7 +6,6 @@ import { isCmsConfigured } from "../lib/supabase";
 const NAV = [
   { to: "/admin", label: "Dashboard", icon: "📊", end: true },
   { label: "Website Content", items: [
-    { to: "/admin/homepage", label: "Homepage" },
     { to: "/admin/services", label: "Services" },
     { to: "/admin/events", label: "Events" },
     { to: "/admin/sermons", label: "Sermons" },

@@ -9,15 +9,20 @@ export function AdminAuthProvider({ children }) {
 
   useEffect(() => {
     let active = true;
+    let request = 0;
+    const update = async (session) => {
+      const current = ++request;
+      const nextRole = session?.user ? await getCurrentRole() : null;
+      if (!active || current !== request) return;
+      setRole(nextRole);
+      setUser(session?.user || null);
+    };
     (async () => {
       const session = await getSession();
-      if (!active) return;
-      setUser(session?.user || null);
-      setRole(await getCurrentRole());
+      if (active) await update(session);
     })();
-    const unsub = onAuthChange(async (session) => {
-      setUser(session?.user || null);
-      setRole(await getCurrentRole());
+    const unsub = onAuthChange((session) => {
+      setTimeout(() => { if (active) update(session); }, 0);
     });
     return () => { active = false; unsub(); };
   }, []);

@@ -20,12 +20,12 @@ on conflict (id) do nothing;
 create policy "media_read_public" on storage.objects
   for select using (bucket_id = 'church-media');
 
--- Only authenticated users (admins) can upload/update/delete
+-- Only active content admins can upload/update/delete
 create policy "media_insert_admin" on storage.objects
-  for insert to authenticated with check (bucket_id = 'church-media');
+  for insert to authenticated with check (bucket_id = 'church-media' and public.can_edit_content());
 
 create policy "media_update_admin" on storage.objects
-  for update to authenticated using (bucket_id = 'church-media');
+  for update to authenticated using (bucket_id = 'church-media' and public.can_edit_content()) with check (bucket_id = 'church-media' and public.can_edit_content());
 
 create policy "media_delete_admin" on storage.objects
-  for delete to authenticated using (bucket_id = 'church-media');
+  for delete to authenticated using (bucket_id = 'church-media' and public.can_edit_content());
